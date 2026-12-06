@@ -6,7 +6,7 @@ from aiogram.enums import ParseMode
 
 BOT_TOKEN = os.getenv(
     "TELEGRAM_BOT_TOKEN",
-    "9039234180:AAHV34mwTG0wR1FP2hyZU_1X4k8Ni9BqR2A",
+    "YOUR_TELEGRAM_TOKEN",
 )
 APP_BASE_URL = os.getenv("APP_BASE_URL", "http://127.0.0.1:8001")
 
