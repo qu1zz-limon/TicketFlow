@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Order #{{ order.client_order_number or order.id }} - TicketFlow{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;">
+        <h2 style="margin: 0;">Order #{{ order.client_order_number or order.id }}: {{ order.title }}</h2>
+        <span class="user-badge" style="color: #1e293b; background: #e2e8f0; font-weight: 700;">
+            {{ order.status.value if order.status.value is defined else order.status }}
+        </span>
+    </div>
+
+    <p>{{ order.description }}</p>
+
+    {% if order.photo_path %}
+        <div class="form-group">
+            <img src="{{ order.photo_path }}" alt="Order attachment" style="max-width: 100%; max-height: 360px; border-radius: 8px; border: 1px solid var(--border);">
+        </div>
+    {% endif %}
+
+    {% if order.resolution_summary %}
+        <div class="alert alert-info">
+            <strong>Resolution Note:</strong> {{ order.resolution_summary }}
+        </div>
+    {% endif %}
+
+    {% if current_user and current_user.role != "client" %}
+        <hr style="border: none; border-top: 1px solid var(--border); margin: 22px 0;">
+        <h3>Update Order</h3>
+        {% set current_status = order.status.value if order.status.value is defined else order.status %}
+        <form method="post" action="/orders/{{ order.id }}/update">
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" name="status" data-current="{{ current_status }}">
+                    <option value="pending">Pending</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="note">Resolution Note</label>
+                <textarea id="note" name="note">{{ order.resolution_summary | default('') }}</textarea>
+            </div>
+
+            <div class="actions">
+                <button class="btn" type="submit">Save Update</button>
+                <a class="btn btn-secondary" href="/orders">Back to Orders</a>
+            </div>
+        </form>
+        <script>
+            const statusSelect = document.getElementById("status");
+            if (statusSelect && statusSelect.dataset.current) {
+                statusSelect.value = statusSelect.dataset.current;
+            }
+        </script>
+    {% else %}
+        <div class="actions" style="margin-top: 20px;">
+            <a class="btn btn-secondary" href="/">Back to Home</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

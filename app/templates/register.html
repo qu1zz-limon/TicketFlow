@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Register - TicketFlow{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 480px; margin: 0 auto;">
+    <h2 style="margin-top: 0;">Create Account</h2>
+
+    {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/users/register">
+        <div class="form-group">
+            <label for="full_name">Full Name</label>
+            <input id="full_name" name="full_name" type="text" value="{{ full_name | default('') }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" value="{{ email | default('') }}">
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="text" value="{{ phone | default('') }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input id="confirm_password" name="confirm_password" type="password" required>
+        </div>
+
+        <div class="actions">
+            <button class="btn" type="submit">Register</button>
+            <a class="btn btn-secondary" href="/users/login">Back to Login</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

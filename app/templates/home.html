@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+
+{% block title %}Home - TicketFlow{% endblock %}
+
+{% block extra_head %}
+<style>
+    .hero-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+    }
+
+    .badge-live {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 700;
+        background: rgba(16, 185, 129, 0.12);
+        color: #065f46;
+        border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+
+    .badge-live::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #10b981;
+    }
+
+    .overview-panel {
+        margin: 18px 0 20px;
+        padding: 18px;
+        border-radius: 10px;
+        background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+        border: 1px solid var(--border);
+        transition:
+            transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .overview-panel:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        border-color: #cbd5e1;
+    }
+
+    .overview-title {
+        font-size: 15px;
+        font-weight: 700;
+        margin: 0 0 6px 0;
+        color: var(--text);
+    }
+
+    .overview-copy {
+        margin: 0 0 14px 0;
+        font-size: 14px;
+        color: var(--muted);
+        max-width: 74ch;
+    }
+
+    .status-flow {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+        font-size: 12.5px;
+    }
+
+    .flow-tag {
+        font-weight: 700;
+        color: var(--text);
+        margin-right: 2px;
+    }
+
+    .step-pill {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-weight: 600;
+        transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease;
+    }
+
+    .step-pill:hover {
+        transform: translateY(-1px);
+        border-color: #93c5fd;
+    }
+
+    .step-sep {
+        color: var(--muted);
+        font-weight: 600;
+    }
+
+    .pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+        .pillars-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .pillar-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 13px 14px;
+        transition:
+            transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pillar-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+        border-color: #93c5fd;
+    }
+
+    .pillar-card strong {
+        display: block;
+        font-size: 13.8px;
+        color: var(--text);
+        margin-bottom: 4px;
+    }
+
+    .pillar-card p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--muted);
+    }
+
+    #hideTgBanner {
+        transition: color 0.15s ease, opacity 0.15s ease;
+    }
+
+    #hideTgBanner:hover {
+        color: var(--text) !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if current_user %}
+        <div class="hero-head">
+            <div>
+                <h1 style="margin-bottom: 4px;">Welcome, {{ current_user.full_name }}</h1>
+                <p class="muted" style="margin: 0;">Signed in with role: <strong>{{ current_user.role }}</strong></p>
+            </div>
+            <span class="badge-live">TicketFlow Active</span>
+        </div>
+
+        <div class="overview-panel">
+            <h2 class="overview-title">Workspace Overview</h2>
+            <p class="overview-copy">
+                TicketFlow connects clients, specialists, and administrators in one place to submit requests, track
+                live status updates, leave comments on orders, and receive real-time Telegram notifications.
+            </p>
+
+            <div class="status-flow">
+                <span class="flow-tag">Workflow:</span>
+                <span class="step-pill">pending</span>
+                <span class="step-sep">→</span>
+                <span class="step-pill">in_progress</span>
+                <span class="step-sep">→</span>
+                <span class="step-pill">completed</span>
+                <span class="step-sep">/</span>
+                <span class="step-pill">cancelled</span>
+            </div>
+
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <strong>Ticket &amp; Order Tracking</strong>
+                    <p>Create orders with photos, monitor progress, and view resolution notes.</p>
+                </div>
+                <div class="pillar-card">
+                    <strong>Order Discussion</strong>
+                    <p>Post updates in the order thread, and edit or delete your own comments.</p>
+                </div>
+                <div class="pillar-card">
+                    <strong>Telegram Notifications</strong>
+                    <p>Get instant alerts in Telegram whenever status or comments change.</p>
+                </div>
+            </div>
+        </div>
+
+        {% if current_user.role == "client" %}
+            <div class="tg-banner" id="tgBanner">
+                <div class="tg-banner-text">
+                    <strong>Order status updates in Telegram</strong>
+                    <p>
+                        {% if current_user.tg_id %}
+                            Connected to Telegram. You will receive updates about your orders automatically.
+                        {% else %}
+                            Want to get messages about your orders? Connect your Telegram account.
+                        {% endif %}
+                    </p>
+                    <span id="hideTgBanner"
+                          style="display: inline-block; margin-top: 6px; font-size: 0.85rem; color: var(--muted, #888); text-decoration: underline; cursor: pointer;">
+                        Already did? Hide message
+                    </span>
+                </div>
+                <div>
+                    <a class="btn btn-tg {% if current_user.tg_id %}btn-tg-connected{% endif %}"
+                       href="https://t.me/ticketFlow12_bot?start={{ current_user.email }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        {% if current_user.tg_id %}Open Telegram Bot{% else %}Connect Telegram{% endif %}
+                    </a>
+                </div>
+            </div>
+
+            <script>
+                (function () {
+                    const banner = document.getElementById("tgBanner");
+                    const hideBtn = document.getElementById("hideTgBanner");
+                    const storageKey = "hide_tg_banner_{{ current_user.id }}";
+
+                    if (localStorage.getItem(storageKey) === "true" && banner) {
+                        banner.style.display = "none";
+                    }
+
+                    if (hideBtn && banner) {
+                        hideBtn.addEventListener("click", function () {
+                            localStorage.setItem(storageKey, "true");
+                            banner.style.display = "none";
+                        });
+                    }
+                })();
+            </script>
+        {% endif %}
+
+        <div class="actions" style="margin-top: 20px;">
+            {% if current_user.role != "master" %}
+                <a class="btn" href="/orders/create">Create Order</a>
+            {% endif %}
+            {% if current_user.role != "client" %}
+                <a class="btn btn-secondary" href="/orders">View All Orders</a>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="hero-head">
+            <div>
+                <h1 style="margin-bottom: 4px;">TicketFlow</h1>
+                <p class="muted" style="margin: 0;">Submit and track support or service orders quickly with real-time Telegram alerts.</p>
+            </div>
+            <span class="badge-live">TicketFlow Platform</span>
+        </div>
+
+        <div class="overview-panel">
+            <h2 class="overview-title">Why TicketFlow</h2>
+            <p class="overview-copy">
+                TicketFlow keeps every request organized from submission to completion, pairing a clean order portal with
+                comment threads and instant Telegram notifications.
+            </p>
+
+            <div class="status-flow">
+                <span class="flow-tag">Statuses:</span>
+                <span class="step-pill">pending</span>
+                <span class="step-sep">→</span>
+                <span class="step-pill">in_progress</span>
+                <span class="step-sep">→</span>
+                <span class="step-pill">completed</span>
+                <span class="step-sep">/</span>
+                <span class="step-pill">cancelled</span>
+            </div>
+
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <strong>Fast Submissions</strong>
+                    <p>Open a ticket with clear details and optional photo attachments.</p>
+                </div>
+                <div class="pillar-card">
+                    <strong>Clear Resolution</strong>
+                    <p>Track status transitions, resolution notes, and comment history.</p>
+                </div>
+                <div class="pillar-card">
+                    <strong>Instant Alerts</strong>
+                    <p>Link Telegram once to receive real-time ticket updates.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions" style="margin-top: 20px;">
+            <a class="btn" href="/users/login">Login</a>
+            <a class="btn btn-secondary" href="/users/register">Register</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

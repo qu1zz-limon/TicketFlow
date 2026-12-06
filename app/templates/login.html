@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Login - TicketFlow{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 460px; margin: 0 auto;">
+    <h2>Login</h2>
+
+    {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/users/login">
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" value="{{ email | default('') }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+        </div>
+
+        <div class="actions">
+            <button class="btn" type="submit">Sign In</button>
+            <a class="btn btn-secondary" href="/users/register">Create Account</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

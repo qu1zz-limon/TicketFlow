@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders - TicketFlow{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 style="margin: 0;">My Orders</h2>
+        <a class="btn" href="/orders/create">Create Order</a>
+    </div>
+
+    {% if orders %}
+        <div class="orders-list">
+            {% for order in orders %}
+                <div class="order-row" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e5e7eb;">
+                    <div>
+                        <strong>#{{ order.client_order_number }} — {{ order.title }}</strong>
+                        <div style="font-size: 0.9rem; color: #6b7280;">
+                            Status: {{ order.status.value if order.status.value is defined else order.status }}
+                        </div>
+                    </div>
+                    <a class="btn btn-secondary" href="/orders/{{ order.id }}">View Details</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="margin: 0; color: #6b7280;">You have no orders yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

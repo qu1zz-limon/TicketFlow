@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Home - TicketFlow{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if current_user %}
+        <h1>Welcome, {{ current_user.full_name }}</h1>
+        <p class="muted">Signed in with role: <strong>{{ current_user.role }}</strong></p>
+        <div class="actions" style="margin-top: 20px;">
+            {% if current_user.role != "master" %}
+                <a class="btn" href="/orders/create">Create Order</a>
+            {% endif %}
+            {% if current_user.role != "client" %}
+                <a class="btn btn-secondary" href="/orders">View All Orders</a>
+            {% endif %}
+        </div>
+    {% else %}
+        <h1>ServiceDesk Plus</h1>
+        <p class="muted">Submit and track support or service orders quickly.</p>
+        <div class="actions" style="margin-top: 20px;">
+            <a class="btn" href="/users/login">Login</a>
+            <a class="btn btn-secondary" href="/users/register">Register</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

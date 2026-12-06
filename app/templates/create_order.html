@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}New Order - TicketFlow{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 640px; margin: 0 auto;">
+    <h2>Create New Order</h2>
+
+    {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/orders/create" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" value="{{ title_value | default('') }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" required>{{ description | default('') }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="photo">Photo (optional)</label>
+            <input id="photo" name="photo" type="file" accept="image/*">
+        </div>
+
+        <div class="actions">
+            <button class="btn" type="submit">Submit Order</button>
+            <a class="btn btn-secondary" href="/">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
